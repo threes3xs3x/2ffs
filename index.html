@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyundai | Почти официальный сайт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #002D5B;
+            --secondary: #00A0E3;
+            --accent: #FF4D00;
+            --light: #F5F7FA;
+            --dark: #1A1A1A;
+            --gray: #6B7280;
+            --success: #10B981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #00478F 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #fff, #00A0E3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-links a:hover:not(.active) {
+            background: rgba(0, 45, 91, 0.1);
+            color: var(--primary);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            min-height: 60vh;
+        }
+        
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Home Page */
+        .brand-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .brand-logo {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .brand-info {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .brand-info h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .brand-info p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .brand-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Models Page */
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .model-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .model-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+        
+        .model-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .model-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .model-card .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .model-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .model-features li {
+            padding: 0.3rem 0;
+            color: var(--gray);
+        }
+        
+        /* Model Detail Pages */
+        .model-detail {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .model-detail.active {
+            display: block;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-info {
+            flex: 1;
+        }
+        
+        .detail-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .detail-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin: 2rem 0;
+        }
+        
+        .spec-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* Comparison Page */
+        .comparison-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comparison-table .feature-name {
+            text-align: left;
+            font-weight: 600;
+            background: var(--light);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: var(--primary);
+        }
+        
+        /* Responsive Design */
+        
+        @media (max-width: 1200px) {
+        .specs-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+            }
+         }
+
+    @media (max-width: 768px) {
+    .specs-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .nav-links {
+        gap: 1rem;
+    }
+    
+    .nav-links a {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .brand-stats {
+        gap: 1rem;
+    }
+    
+    .stat-item {
+        min-width: 120px;
+        padding: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .brand-section, .comparison-section, .model-detail {
+        padding: 1.5rem;
+    }
+    
+    .models-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .detail-header {
+        flex-direction: column;
+    }
+    
+    .detail-image {
+        margin-top: 2rem;
+    }
+}
+        
+    </style>
+        </head>
+        <body>
+            <header>
+                <div class="header-content">
+                    <h1>HYUNDAI</h1>
+                    <p class="subtitle">Новые горизонты мобильности</p>
+                </div>
+            </header>
+    
+            <nav>
+                <div class="nav-container">
+                    <a href="#" class="logo">
+                        <i class="fas fa-car"></i>
+                        Hyundai
+                    </a>
+                    <ul class="nav-links">
+                        <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                        <li><a href="#" class="nav-link" data-page="models">Модели</a></li>
+                        <li><a href="#" class="nav-link" data-page="comparison">Сравнение</a></li>
+                    </ul>
+                </div>
+            </nav>
+    
+        <main>
+            <!-- Home Page -->
+            <section id="home" class="page-section active">
+                <div class="brand-section">
+                    <div class="brand-logo">
+                        <img src="marka.jpg" alt="Hyundai" style="width: 200px; height: auto; border-radius: 10px;">
+                    </div>
+                    <div class="brand-info">
+                        <h2>Hyundai — больше чем автомобиль</h2>
+                        <p>Hyundai Motor Company — один из крупнейших автопроизводителей в мире, предлагающий инновационные и качественные автомобили. С момента основания в 1967 году компания превратилась в глобального лидера автомобильной промышленности.</p>
+                        <p>Наша философия — создавать автомобили, которые делают жизнь лучше. Мы стремимся к инновациям, которые обеспечивают безопасность, комфорт и удовольствие от вождения для наших клиентов по всему миру.</p>
+                    </div>
+                    
+                    <div class="brand-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">200+</div>
+                            <div class="stat-label">Стран присутствия</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5 млн+</div>
+                            <div class="stat-label">Автомобилей в год</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Лет на рынке</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">120 000+</div>
+                            <div class="stat-label">Сотрудников</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+        <!-- Models Page -->
+        <section id="models" class="page-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Наши модели</h2>
+            
+            <div class="models-grid">
+                <div class="model-card" onclick="showModelDetail('tucson')">
+                    <div class="model-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Hyundai Tucson</h3>
+                    <div class="price">от 2 150 000 ₽</div>
+                    <ul class="model-features">
+                        <li><i class="fas fa-gas-pump"></i> Бензин / Гибрид</li>
+                        <li><i class="fas fa-cogs"></i> Автоматическая КПП</li>
+                        <li><i class="fas fa-users"></i> 5 мест</li>
+                        <li><i class="fas fa-shield-alt"></i> 89% безопасность Euro NCAP</li>
+                    </ul>
+                    <p style="color: var(--gray); margin: 1rem 0; font-size: 0.9rem;">
+                        Современный компактный кроссовер с радикальным дизайном и передовыми технологиями
+                    </p>
+                    <button class="btn">Подробнее</button>
+                </div>
+                
+                <div class="model-card" onclick="showModelDetail('santafe')">
+                    <div class="model-icon">
+                        <i class="fas fa-truck-monster"></i>
+                    </div>
+                    <h3>Hyundai Santa Fe</h3>
+                    <div class="price">от 3 290 000 ₽</div>
+                    <ul class="model-features">
+                        <li><i class="fas fa-gas-pump"></i> Бензин / Дизель</li>
+                        <li><i class="fas fa-cogs"></i> 8-ступ. АКПП</li>
+                        <li><i class="fas fa-users"></i> 7 мест</li>
+                        <li><i class="fas fa-shield-alt"></i> 94% безопасность Euro NCAP</li>
+                    </ul>
+                    <p style="color: var(--gray); margin: 1rem 0; font-size: 0.9rem;">
+                        Просторный 7-местный кроссовер премиум-класса с системой полного привода
+                    </p>
+                    <button class="btn">Подробнее</button>
+                </div>
+                
+                <div class="model-card" onclick="showModelDetail('ioniq5')">
+                    <div class="model-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Hyundai Ioniq 5</h3>
+                    <div class="price">от 3 800 000 ₽</div>
+                    <ul class="model-features">
+                        <li><i class="fas fa-charging-station"></i> Электрический</li>
+                        <li><i class="fas fa-bolt"></i> Быстрая зарядка</li>
+                        <li><i class="fas fa-users"></i> 5 мест</li>
+                        <li><i class="fas fa-shield-alt"></i> 88% безопасность Euro NCAP</li>
+                    </ul>
+                    <p style="color: var(--gray); margin: 1rem 0; font-size: 0.9rem;">
+                        Инновационный электрический кроссовер с ультрасовременным дизайном
+                    </p>
+                    <button class="btn">Подробнее</button>
+                </div>
+            </div>
+
+            <!-- Model Detail Pages -->
+            
+            <!-- Tucson Detail -->
+            <div id="tucson-detail" class="model-detail">
+                <button class="btn back-btn" onclick="showModelsList()" style="margin-bottom: 2rem;">
+                    <i class="fas fa-arrow-left"></i> Назад к моделям
+                </button>
+                
+                <div class="detail-header">
+                    <div class="detail-info">
+                        <h2>Hyundai Tucson</h2>
+                        <div class="price" style="font-size: 2rem; color: var(--accent); margin: 1rem 0;">от 2 150 000 ₽</div>
+                        <p>Современный компактный кроссовер с радикальным дизайном и передовыми технологиями</p>
+                        
+                        <div class="owner-quote">
+                    <div class="quote-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p><em>"Tucson сочетает в себе стильный дизайн и практичность. Идеальный выбор для города и загородных поездок."</em></p>
+                    </div>
+                </div>
+            </div>
+                <div class="detail-image">
+                    <figure>
+                        <img src="tucson.jpg" alt="Hyundai Tucson">
+                        <figcaption style="text-align: center; margin-top: 1rem; font-style: italic;">Hyundai Tucson 2023</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <h4><i class="fas fa-cog"></i> Технические характеристики</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Тип двигателя:</strong> Бензиновый / Гибридный</li>
+                            <li><strong>Мощность:</strong> 150-230 л.с.</li>
+                            <li><strong>Разгон 0-100 км/ч:</strong> 9.6 с</li>
+                            <li><strong>Макс. скорость:</strong> 195 км/ч</li>
+                            <li><strong>КПП:</strong> 6-ступ. автоматическая</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-ruler-combined"></i> Габариты</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Длина:</strong> 4630 мм</li>
+                            <li><strong>Ширина:</strong> 1865 мм</li>
+                            <li><strong>Высота:</strong> 1665 мм</li>
+                            <li><strong>Колесная база:</strong> 2755 мм</li>
+                            <li><strong>Объем багажника:</strong> 513 л</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-shield-alt"></i> Безопасность</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Euro NCAP:</strong> 89%</li>
+                            <li><strong>Подушки безопасности:</strong> 6</li>
+                            <li><strong>ABS, ESP:</strong> Стандарт</li>
+                            <li><strong>Круиз-контроль:</strong> Адаптивный</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-wifi"></i> Технологии</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Apple CarPlay/Android Auto:</strong> Да</li>
+                            <li><strong>Bluetooth:</strong> Да</li>
+                            <li><strong>Беспроводная зарядка:</strong> Да</li>
+                            <li><strong>Климат-контроль:</strong> 2-зонный</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <details style="margin: 2rem 0; background: var(--light); padding: 1.5rem; border-radius: 10px;">
+                    <summary style="font-weight: 600; font-size: 1.1rem; cursor: pointer;">
+                        <i class="fas fa-chevron-down"></i> Дополнительные системы безопасности
+                    </summary>
+                    <div style="margin-top: 1rem;">
+                        <ul style="columns: 2; list-style: none;">
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Система экстренного торможения</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Помощник удержания в полосе</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Мониторинг слепых зон</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Ассистент парковки</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Камера 360°</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Распознавание дорожных знаков</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <aside style="background: #f0f8ff; padding: 1.5rem; border-radius: 10px; margin: 2rem 0;">
+                    <h4><i class="fas fa-lightbulb"></i> Интересный факт</h4>
+                    <p>Hyundai Tucson стал обладателем награды "Автомобиль года" в 2021 году благодаря своему инновационному дизайну и передовым технологиям.</p>
+                </aside>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" style="background: var(--accent);" onclick="showNotification('Tucson')">
+                        <i class="fas fa-car"></i> Записаться на тест-драйв
+                    </button>
+                </div>
+            </div>
+
+           <!-- Santa Fe Detail -->
+            <div id="santafe-detail" class="model-detail">
+                <button class="btn back-btn" onclick="showModelsList()" style="margin-bottom: 2rem;">
+                    <i class="fas fa-arrow-left"></i> Назад к моделям
+                </button>
+                
+                <div class="detail-header">
+                    <div class="detail-info">
+                        <h2>Hyundai Santa Fe</h2>
+                        <div class="price" style="font-size: 2rem; color: var(--accent); margin: 1rem 0;">от 3 290 000 ₽</div>
+                        <p>Просторный 7-местный кроссовер премиум-класса с системой полного привода</p>
+                        
+                        <div class="owner-quote">
+                            <div class="quote-content">
+                                <i class="fas fa-quote-left"></i>
+                                <p><em>"Santa Fe - идеальный семейный автомобиль. Просторный салон, комфортная подвеска и отличная проходимость."</em></p>
+                            </div>
+                            <div class="quote-author">
+                                <div class="author-info">
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-image">
+                        <figure>
+                           <img src="santafe.jpg" alt="Hyundai Santa Fe">
+                            <figcaption style="text-align: center; margin-top: 1rem; font-style: italic;">Hyundai Santa Fe 2023</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <h4><i class="fas fa-cog"></i> Технические характеристики</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Тип двигателя:</strong> Бензиновый / Дизельный</li>
+                            <li><strong>Мощность:</strong> 180-230 л.с.</li>
+                            <li><strong>Разгон 0-100 км/ч:</strong> 8.8 с</li>
+                            <li><strong>Макс. скорость:</strong> 190 км/ч</li>
+                            <li><strong>КПП:</strong> 8-ступ. автоматическая</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-ruler-combined"></i> Габариты</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Длина:</strong> 4785 мм</li>
+                            <li><strong>Ширина:</strong> 1900 мм</li>
+                            <li><strong>Высота:</strong> 1710 мм</li>
+                            <li><strong>Колесная база:</strong> 2765 мм</li>
+                            <li><strong>Объем багажника:</strong> 571 л</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-shield-alt"></i> Безопасность</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Euro NCAP:</strong> 94%</li>
+                            <li><strong>Подушки безопасности:</strong> 7</li>
+                            <li><strong>ABS, ESP:</strong> Стандарт</li>
+                            <li><strong>Круиз-контроль:</strong> Адаптивный</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-wifi"></i> Технологии</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Apple CarPlay/Android Auto:</strong> Да</li>
+                            <li><strong>Bluetooth:</strong> Да, многозонный</li>
+                            <li><strong>Беспроводная зарядка:</strong> Да</li>
+                            <li><strong>Климат-контроль:</strong> 3-зонный</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <details style="margin: 2rem 0; background: var(--light); padding: 1.5rem; border-radius: 10px;">
+                    <summary style="font-weight: 600; font-size: 1.1rem; cursor: pointer;">
+                        <i class="fas fa-chevron-down"></i> Дополнительные системы безопасности
+                    </summary>
+                    <div style="margin-top: 1rem;">
+                        <ul style="columns: 2; list-style: none;">
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Система экстренного торможения</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Помощник удержания в полосе</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Мониторинг слепых зон</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Ассистент парковки 360°</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Система контроля тяги</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Распознавание пешеходов</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <aside style="background: #f0f8ff; padding: 1.5rem; border-radius: 10px; margin: 2rem 0;">
+                    <h4><i class="fas fa-lightbulb"></i> Интересный факт</h4>
+                    <p>Santa Fe входит в топ-10 самых безопасных автомобилей в своем классе по версии Euro NCAP 2022 года.</p>
+                </aside>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" style="background: var(--accent);" onclick="showNotification('Santa Fe')">
+                        <i class="fas fa-car"></i> Записаться на тест-драйв
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ioniq 5 Detail -->
+            <div id="ioniq5-detail" class="model-detail">
+                <button class="btn back-btn" onclick="showModelsList()" style="margin-bottom: 2rem;">
+                    <i class="fas fa-arrow-left"></i> Назад к моделям
+                </button>
+                
+                <div class="detail-header">
+                    <div class="detail-info">
+                        <h2>Hyundai Ioniq 5</h2>
+                        <div class="price" style="font-size: 2rem; color: var(--accent); margin: 1rem 0;">от 3 800 000 ₽</div>
+                        <p>Инновационный электрический кроссовер с ультрасовременным дизайном</p>
+                        
+                        <div class="quote-container">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <p class="quote-text"><em>"Ioniq 5 - это автомобиль будущего уже сегодня.<br>Мгновенный разгон, тихая работа и футуристичный дизайн."</em></p>
+                        </div>
+                    </div>
+                    <div class="detail-image">
+                        <figure>
+                            <img src="ioniq5.jpg" alt="Hyundai Ioniq 5">
+                            <figcaption style="text-align: center; margin-top: 1rem; font-style: italic;">Hyundai Ioniq 5 2023</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <h4><i class="fas fa-cog"></i> Технические характеристики</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Тип двигателя:</strong> Электрический</li>
+                            <li><strong>Мощность:</strong> 217-305 л.с.</li>
+                            <li><strong>Разгон 0-100 км/ч:</strong> 5.2 с</li>
+                            <li><strong>Макс. скорость:</strong> 185 км/ч</li>
+                            <li><strong>Запас хода:</strong> 384-480 км</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-ruler-combined"></i> Габариты</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Длина:</strong> 4635 мм</li>
+                            <li><strong>Ширина:</strong> 1890 мм</li>
+                            <li><strong>Высота:</strong> 1605 мм</li>
+                            <li><strong>Колесная база:</strong> 3000 мм</li>
+                            <li><strong>Объем багажника:</strong> 527 л</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-shield-alt"></i> Безопасность</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Euro NCAP:</strong> 88%</li>
+                            <li><strong>Подушки безопасности:</strong> 6</li>
+                            <li><strong>ABS, ESP:</strong> Стандарт</li>
+                            <li><strong>Автопилот:</strong> Highway Driving Assist</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h4><i class="fas fa-wifi"></i> Технологии</h4>
+                        <ul style="margin-top: 1rem; list-style: none;">
+                            <li><strong>Apple CarPlay/Android Auto:</strong> Да</li>
+                            <li><strong>Bluetooth:</strong> Да, многозонный</li>
+                            <li><strong>Беспроводная зарядка:</strong> Да</li>
+                            <li><strong>Заводская гарантия:</strong> 5 лет</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <details style="margin: 2rem 0; background: var(--light); padding: 1.5rem; border-radius: 10px;">
+                    <summary style="font-weight: 600; font-size: 1.1rem; cursor: pointer;">
+                        <i class="fas fa-chevron-down"></i> Дополнительные системы безопасности
+                    </summary>
+                    <div style="margin-top: 1rem;">
+                        <ul style="columns: 2; list-style: none;">
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Система экстренного торможения</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Помощник удержания в полосе</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Мониторинг слепых зон</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Автоматическая парковка</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Система распознавания усталости</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Защита пешеходов</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <aside style="background: #f0f8ff; padding: 1.5rem; border-radius: 10px; margin: 2rem 0;">
+                    <h4><i class="fas fa-lightbulb"></i> Интересный факт</h4>
+                    <p>Ioniq 5 стал "Всемирным автомобилем года 2022" и получил награду за лучший дизайн. Это первый автомобиль на новой электрической платформе E-GMP.</p>
+                </aside>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" style="background: var(--accent);" onclick="showNotification('Ioniq 5')">
+                        <i class="fas fa-car"></i> Записаться на тест-драйв
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Comparison Page -->
+        <section id="comparison" class="page-section">
+            <div class="comparison-section">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Сравнительная таблица</h2>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Характеристика</th>
+                        <th>Tucson</th>
+                        <th>Santa Fe</th>
+                        <th>Ioniq 5</th>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Тип двигателя</td>
+                        <td>Бензин / Гибрид</td>
+                        <td>Бензин / Дизель</td>
+                        <td>Электрический</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Расход топлива</td>
+                        <td>6.8 л/100км</td>
+                        <td>8.2 л/100км</td>
+                        <td>16.7 кВт·ч/100км</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Количество мест</td>
+                        <td>5</td>
+                        <td>7</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Объем багажника</td>
+                        <td>513 л</td>
+                        <td>571 л</td>
+                        <td>527 л</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Разгон 0-100 км/ч</td>
+                        <td>9.6 с</td>
+                        <td>8.8 с</td>
+                        <td>5.2 с</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Безопасность Euro NCAP</td>
+                        <td>89%</td>
+                        <td>94%</td>
+                        <td>88%</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Мощность</td>
+                        <td>150 л.с.</td>
+                        <td>180 л.с.</td>
+                        <td>217 л.с.</td>
+                    </tr>
+                    <tr>
+                        <td class="feature-name">Привод</td>
+                        <td>Передний / Полный</td>
+                        <td>Полный</td>
+                        <td>Задний / Полный</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О Hyundai</h3>
+                <p>Компания Hyundai Motor Company — один из крупнейших автопроизводителей в мире, предлагающий инновационные и качественные автомобили.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Модели</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-model-link" data-model="tucson">Hyundai Tucson</a></li>
+                    <li><a href="#" class="footer-model-link" data-model="santafe">Hyundai Santa Fe</a></li>
+                    <li><a href="#" class="footer-model-link" data-model="ioniq5">Hyundai Ioniq 5</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> 8-029-848-44-35</li>
+                    <li><i class="fas fa-envelope"></i> diesomedayy@mail.ru</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Минск, ул. Московская, 17</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; Настоящий официальный сайт Hyundai. Честно!</p>
+        </div>
+    </footer>
+    
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <div id="notification" style="display: none; position: fixed; top: 20px; right: 20px; background: var(--success); color: white; padding: 1rem 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1001;">
+        <i class="fas fa-check-circle"></i> Запись на тест-драйв отправлена!
+    </div>
+    
+    <script>
+        // Page navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                const pageId = this.getAttribute('data-page');
+                document.querySelectorAll('.page-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(pageId).classList.add('active');
+     
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Back to top button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Smooth scrolling for back to top
+        document.getElementById('backToTop').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Button styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .btn {
+                display: inline-block;
+                padding: 0.8rem 2rem;
+                background: linear-gradient(45deg, var(--primary), var(--secondary));
+                color: white;
+                text-decoration: none;
+                border-radius: 50px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                border: none;
+                cursor: pointer;
+                margin-top: 1rem;
+            }
+            
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 45, 91, 0.3);
+            }
+
+            .back-btn {
+                background: var(--gray) !important;
+            }
+
+            .back-btn:hover {
+                background: #4B5563 !important;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Model detail functions
+        function showModelDetail(model) {
+            document.querySelector('.models-grid').style.display = 'none';
+            document.querySelector('#models h2').style.display = 'none';
+            document.getElementById(model + '-detail').classList.add('active');
+        }
+
+        function showModelsList() {
+            document.querySelectorAll('.model-detail').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            document.querySelector('.models-grid').style.display = 'grid';
+            document.querySelector('#models h2').style.display = 'block';
+        }
+
+        // Notification function
+        function showNotification(model) {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> Запись на тест-драйв ${model} отправлена!`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Initialize first page
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('home').classList.add('active');
+        });
+
+        // Навигация по моделям из футера 
+        document.querySelectorAll('.footer-model-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+        
+        const model = this.getAttribute('data-model');
+        
+        // 1. Активируем вкладку "Модели" в меню
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.querySelector('[data-page="models"]').classList.add('active');
+        
+        // 2. Показываем страницу моделей
+        document.querySelectorAll('.page-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById('models').classList.add('active');
+        
+        // 3. Показываем детали выбранной модели
+        showModelDetail(model);
+        
+        // 4. Прокручиваем наверх
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+    </script>
+</body>
+</html>
